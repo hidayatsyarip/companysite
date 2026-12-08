@@ -1,0 +1,13 @@
+# Runs on the server (copy this file to the deploy folder there as docker-compose.yml).
+# The site listens only on 127.0.0.1:5004; the existing reverse proxy forwards the domain to it.
+services:
+  website:
+    image: hidayatsyarip/companysite:latest
+    container_name: companysite
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:5004:3000'
+    env_file: .env
+    volumes:
+      - ./data:/app/data # database (site.db)
+      - ./media:/app/media # uploaded images

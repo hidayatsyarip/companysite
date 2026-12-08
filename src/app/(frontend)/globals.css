@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-inter), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono-face), ui-monospace, monospace;
+
+  /* Brand: blue from the logo (#0554A5) with deep navy for dark sections */
+  --color-paper: #f4f6f9;
+  --color-ink: #081a33;
+  --color-steel-50: #f7f9fb;
+  --color-steel-100: #eceff3;
+  --color-steel-200: #d9dfe6;
+  --color-steel-300: #b8c2cd;
+  --color-steel-400: #8b98a7;
+  --color-steel-500: #667383;
+  --color-steel-600: #4a5666;
+  --color-steel-700: #2f3a48;
+  --color-steel-800: #13284a;
+  --color-steel-900: #0c1f3d;
+  --color-accent: #0554a5;
+  --color-accent-600: #04448a;
+  --color-accent-400: #5b9be6; /* readable blue on dark backgrounds */
+  --color-accent-100: #e3edf8;
+
+  --container-site: 80rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: white;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Technical-drawing grid used behind illustrations and dark sections */
+@utility blueprint {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  &::before {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--color-accent);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  border-radius: 0.25rem;
+  transition:
+    background-color 150ms,
+    color 150ms,
+    border-color 150ms,
+    transform 150ms;
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-accent);
+  color: white;
+  &:hover {
+    background: var(--color-accent-600);
+  }
+}
+
+@utility btn-outline-light {
+  border: 1px solid color-mix(in oklab, white 30%, transparent);
+  color: white;
+  &:hover {
+    border-color: white;
+    background: color-mix(in oklab, white 8%, transparent);
+  }
+}
+
+@utility btn-outline {
+  border: 1px solid var(--color-steel-300);
+  color: var(--color-ink);
+  &:hover {
+    border-color: var(--color-ink);
+  }
+}
+
+/* Rich text from the CMS */
+@utility prose-site {
+  color: var(--color-steel-700);
+  line-height: 1.75;
+  & > * + * {
+    margin-top: 1.1em;
+  }
+  & h2,
+  & h3,
+  & h4 {
+    color: var(--color-ink);
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 1.8em;
+  }
+  & h2 {
+    font-size: 1.5rem;
+  }
+  & h3 {
+    font-size: 1.25rem;
+  }
+  & ul {
+    list-style: square;
+    padding-left: 1.25rem;
+  }
+  & ol {
+    list-style: decimal;
+    padding-left: 1.25rem;
+  }
+  & li::marker {
+    color: var(--color-accent);
+  }
+  & a {
+    color: var(--color-accent-600);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  & strong {
+    color: var(--color-ink);
+  }
+  & blockquote {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 1rem;
+    font-style: italic;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none !important;
+  }
+}
